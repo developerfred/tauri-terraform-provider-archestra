@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archestra Terraform Provider Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#64ffda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="#64ffda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="#64ffda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h1>Archestra <span class="highlight">Terraform</span> Demo</h1>
+        </div>
+        <div class="status-bar">
+          <span id="connection-status" class="status-indicator">Ready</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <aside class="sidebar">
+          <div class="steps-container">
+            <div class="step-card" id="step-infra">
+              <div class="step-header">
+                <span class="step-number">01</span>
+                <h3>Infrastructure</h3>
+              </div>
+              <p class="step-desc">Setup Kind cluster & Archestra Helm charts.</p>
+              <button id="btn-setup-infra" class="action-btn">
+                <span class="btn-text">Setup Infrastructure</span>
+                <span class="spinner"></span>
+              </button>
+            </div>
+
+            <div class="step-card disabled" id="step-auth">
+              <div class="step-header">
+                <span class="step-number">02</span>
+                <h3>Authentication</h3>
+              </div>
+              <p class="step-desc">Login & generate API Key.</p>
+              <div class="api-key-display hidden" id="api-key-container">
+                <code id="api-key-display">...</code>
+              </div>
+              <button id="btn-get-key" class="action-btn" disabled>
+                <span class="btn-text">Get API Key</span>
+                <span class="spinner"></span>
+              </button>
+            </div>
+
+            <div class="step-card disabled" id="step-config">
+              <div class="step-header">
+                <span class="step-number">03</span>
+                <h3>Configure</h3>
+              </div>
+              <p class="step-desc">Generate provider.tf & team.tf.</p>
+              <button id="btn-setup-demo" class="action-btn" disabled>
+                <span class="btn-text">Setup Demo Files</span>
+                <span class="spinner"></span>
+              </button>
+            </div>
+
+            <div class="step-card disabled" id="step-tf">
+              <div class="step-header">
+                <span class="step-number">04</span>
+                <h3>Terraform</h3>
+              </div>
+              <p class="step-desc">Execute Terraform lifecycle.</p>
+              
+              <div class="tf-actions">
+                <button id="btn-tf-init" class="action-btn small" disabled>Init</button>
+                <button id="btn-tf-plan" class="action-btn small" disabled>Plan</button>
+                <button id="btn-tf-apply" class="action-btn small" disabled>Apply</button>
+                <button id="btn-tf-destroy" class="action-btn small danger" disabled>Destroy</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="console-panel">
+          <div class="console-header">
+            <span class="console-title">Output Log</span>
+            <button id="btn-clear-log" class="icon-btn" title="Clear Log">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="console-content" id="console-output">
+            <div class="log-entry system">Welcome to Archestra Terraform Provider Demo.</div>
+            <div class="log-entry system">Please start by setting up the infrastructure.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
